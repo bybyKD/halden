@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: halden-crm
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/halden}
+    username: ${DB_USER:halden}
+    password: ${DB_PASSWORD:halden}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8081}
+  error:
+    include-message: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:halden-super-secret-key-change-in-production-0123456789abcdef}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    org.springframework.security: INFO

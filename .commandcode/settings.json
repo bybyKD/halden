@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node -v; npm -v; java -version 2>&1 | head -3; mvn -v 2>&1 | head -3; docker -v 2>&1; git status --short 2>&1 | head -20)",
+      "Shell(docker info --format '{{.ServerVersion}}' 2>&1 | head -5; echo \"---node---\"; node -v; echo \"---npm---\"; npm -v; echo \"---java---\"; java -version 2>&1; echo \"---mvn---\"; mvn -v 2>&1 | head -3)",
+      "Shell(echo \"---postgres versions---\"; ls /opt/homebrew/opt | grep -i postgres; echo \"---pg_ctl---\"; which pg_ctl psql postgres initdb 2>&1; echo \"---ports---\"; lsof -nP -iTCP:5432 -sTCP:LISTEN 2>/dev/null; lsof -nP -iTCP:8081 -sTCP:LISTEN 2>/dev/null; lsof -nP -iTCP:3001 -sTCP:LISTEN 2>/dev/null; echo \"done\")",
+      "Shell(curl -s -m 5 http://localhost:8081/actuator/health)",
+      "Shell(curl -s -m 5 -o /dev/null -w %{http_code}\\n -X POST http://localhost:8081/api/auth/login -H Content-Type: application/json -d {\"email\":\"admin@halden.dev\",\"password\":\"halden123\"})",
+      "Shell(curl -s -m 5 -o /dev/null -w %{http_code}\\n http://localhost:3001/)",
+      "Shell(echo \"---procs---\"; ps -o pid,ppid,etime,command -p 1125,6363,6215 2>/dev/null; echo \"---db check---\"; PGPASSWORD=halden psql -h 127.0.0.1 -U halden -d halden -tAc \"select count(*) from users;\" 2>&1 | head -3)",
+      "Shell(cd /Users/Derio/Desktop/halden/docs/assets && \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollbars --window-size=1440,900 --virtual-time-budget=5000 --screenshot=login.png \"http://localhost:3001/login\" 2>/dev/null; ls -la)",
+      "Shell(gh:*)",
+      "Shell(git:*)",
+      "Shell(echo:*)",
+      "Shell(grep:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

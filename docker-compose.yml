@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: halden-db
+    environment:
+      POSTGRES_DB: halden
+      POSTGRES_USER: halden
+      POSTGRES_PASSWORD: halden
+    ports:
+      - "5432:5432"
+    volumes:
+      - halden-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U halden -d halden"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  halden-pgdata:

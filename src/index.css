@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue: #2b8bf2;
+  --color-blue-hover: #1f78dc;
+  --color-ink: #14161c;
+  --color-muted: #7b7f8a;
+  --color-hairline: #e6e7ea;
+  --color-paper: #ffffff;
+  --color-backdrop: #bdbdbd;
+  --color-night: #0d1629;
+  --color-danger: #b42318;
+  --color-success: #067647;
+
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+
+  --ease-halden: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-blue);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .halden-ease {
+    transition-timing-function: var(--ease-halden);
+  }
+}
+
+@keyframes insights-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes insights-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.insights-line {
+  stroke-dasharray: 1;
+  animation: insights-draw 0.9s var(--ease-halden) both;
+}
+
+.insights-area {
+  animation: insights-fade 0.9s var(--ease-halden) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insights-line,
+  .insights-area {
+    animation: none;
+  }
+}
